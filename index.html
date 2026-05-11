@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Home</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#f0f2f5;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  background:#1877f2;
+  color:white;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+
+.search{
+  width:40%;
+  padding:8px;
+  border:none;
+  border-radius:20px;
+}
+
+.nav-icons span{
+  margin-left:15px;
+  cursor:pointer;
+}
+
+/* MAIN LAYOUT */
+.container{
+  display:flex;
+  padding:20px;
+}
+
+/* LEFT */
+.left{
+  width:25%;
+}
+
+.menu{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+}
+
+.menu p{
+  margin:10px 0;
+  cursor:pointer;
+}
+
+/* CENTER */
+.center{
+  width:50%;
+  padding:0 20px;
+}
+
+.post-box{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+.post-box input{
+  width:100%;
+  padding:10px;
+  border-radius:20px;
+  border:1px solid #ccc;
+}
+
+.post{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+.post img{
+  width:100%;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+/* RIGHT */
+.right{
+  width:25%;
+}
+
+.contacts{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+}
+
+.contacts p{
+  margin:10px 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .left, .right{
+    display:none;
+  }
+  .center{
+    width:100%;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">MySocial</div>
+  <input type="text" class="search" placeholder="Search...">
+  <div class="nav-icons">
+    <span>🏠</span>
+    <span>💬</span>
+    <span>🔔</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="menu">
+      <p>👤 Profile</p>
+      <p>👥 Friends</p>
+      <p>📺 Videos</p>
+      <p>🛒 Marketplace</p>
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div class="center">
+
+    <div class="post-box">
+      <input type="text" placeholder="What's on your mind?" id="postInput">
+      <button onclick="addPost()" style="margin-top:10px;padding:8px 15px;border:none;background:#1877f2;color:white;border-radius:5px;">Post</button>
+    </div>
+
+    <div id="posts"></div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="contacts">
+      <h3>Contacts</h3>
+      <p>Ali</p>
+      <p>Ahmed</p>
+      <p>Usman</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function addPost(){
+  let input = document.getElementById("postInput");
+  let text = input.value;
+
+  if(text.trim() === "") return;
+
+  let post = document.createElement("div");
+  post.className = "post";
+
+  post.innerHTML = `
+    <h4>You</h4>
+    <p>${text}</p>
+  `;
+
+  document.getElementById("posts").prepend(post);
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
