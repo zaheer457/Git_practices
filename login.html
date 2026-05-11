@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg, #1877f2, #42a5f5);
+}
+
+/* LOGIN BOX */
+.login-container{
+  background:white;
+  padding:30px;
+  width:350px;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.login-container h2{
+  margin-bottom:20px;
+  color:#1877f2;
+}
+
+/* INPUTS */
+.input-box{
+  margin-bottom:15px;
+  text-align:left;
+}
+
+.input-box label{
+  font-size:14px;
+}
+
+.input-box input{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:5px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+.input-box input:focus{
+  border-color:#1877f2;
+}
+
+/* BUTTON */
+.login-btn{
+  width:100%;
+  padding:10px;
+  border:none;
+  background:#1877f2;
+  color:white;
+  font-size:16px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.login-btn:hover{
+  background:#155dbb;
+}
+
+/* EXTRA LINKS */
+.extra{
+  margin-top:15px;
+  font-size:14px;
+}
+
+.extra a{
+  text-decoration:none;
+  color:#1877f2;
+}
+
+.extra a:hover{
+  text-decoration:underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:400px){
+  .login-container{
+    width:90%;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+  <h2>Login</h2>
+
+  <form onsubmit="return loginUser()">
+    
+    <div class="input-box">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-box">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+    </div>
+
+    <button class="login-btn">Login</button>
+
+  </form>
+
+  <div class="extra">
+    <p><a href="#">Forgot Password?</a></p>
+    <p>Don't have an account? <a href="#">Sign Up</a></p>
+  </div>
+</div>
+
+<script>
+function loginUser(){
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  if(email === "admin@gmail.com" && password === "12345"){
+    alert("Login Successful ✅");
+    return true;
+  } else {
+    alert("Invalid Email or Password ❌");
+    return false;
+  }
+}
+</script>
+
+</body>
+</html>
